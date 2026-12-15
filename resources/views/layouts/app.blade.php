@@ -25,6 +25,130 @@
                     Dashboard
                 </a>
 
+                @if(auth()->user()->hasPermission('candidates.view'))
+                    <div class="pt-4 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Kandidat & Dokumen
+                    </div>
+                    <a href="{{ route('app.candidates.index') }}"
+                       class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.candidates.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        Data Kandidat
+                    </a>
+                @endif
+
+                @if(auth()->user()->hasPermission('documents.view'))
+                    <a href="{{ route('app.documents.queue') }}"
+                       class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.documents.queue') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        Antrean Verifikasi Dokumen
+                    </a>
+                    <a href="{{ route('app.documents.expiring') }}"
+                       class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.documents.expiring') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        Dokumen Kedaluwarsa
+                    </a>
+                @endif
+
+                @if(auth()->user()->hasPermission('master.manage'))
+                    <a href="{{ route('app.master.document-rules.index') }}"
+                       class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.master.document-rules.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                        Aturan Persyaratan Dokumen
+                    </a>
+                @endif
+
+                @if(auth()->user()->hasPermission('employers.view') || auth()->user()->hasPermission('job_orders.view') || auth()->user()->hasPermission('recruitment.view'))
+                    <div class="pt-4 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Rekrutmen & Lowongan
+                    </div>
+
+                    @if(auth()->user()->hasPermission('employers.view'))
+                        <a href="{{ route('app.employers.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.employers.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Employer (Cruise & Hotel)
+                        </a>
+                        <a href="{{ route('app.partners.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.partners.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Agency Partner
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->hasPermission('job_orders.view'))
+                        <a href="{{ route('app.job-orders.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.job-orders.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Lowongan / Job Order
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->hasPermission('recruitment.view'))
+                        <a href="{{ route('app.applications.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.applications.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Pipeline Seleksi
+                        </a>
+                    @endif
+                @endif
+
+                @if(auth()->user()->hasPermission('trainings.view') || auth()->user()->hasPermission('placements.view') || auth()->user()->hasPermission('departures.override.approve'))
+                    <div class="pt-4 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Pelatihan & Penempatan
+                    </div>
+
+                    @if(auth()->user()->hasPermission('trainings.view'))
+                        <a href="{{ route('app.trainings.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.trainings.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Pelatihan & Sertifikasi
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->hasPermission('placements.view'))
+                        <a href="{{ route('app.placements.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.placements.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Penempatan & Keberangkatan
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->hasPermission('departures.override.approve'))
+                        <a href="{{ route('app.approvals.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.approvals.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Pusat Persetujuan (Override)
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->hasPermission('monitoring.view'))
+                        <a href="{{ route('app.monitoring.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.monitoring.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Monitoring Pasca-Penempatan
+                        </a>
+                    @endif
+                @endif
+
+                @if(auth()->user()->hasPermission('finance.view') || auth()->user()->hasPermission('finance.approve') || auth()->user()->hasPermission('reports.view'))
+                    <div class="pt-4 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Keuangan & Laporan
+                    </div>
+
+                    @if(auth()->user()->hasPermission('finance.view'))
+                        <a href="{{ route('app.finance.invoices') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.finance.invoices*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Invoice & Pembayaran
+                        </a>
+                        <a href="{{ route('app.finance.expenses') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.finance.expenses*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Pengeluaran Operasional
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->hasPermission('finance.approve'))
+                        <a href="{{ route('app.finance.approvals') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.finance.approvals*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Persetujuan Keuangan
+                        </a>
+                    @endif
+
+                    @if(auth()->user()->hasPermission('reports.view'))
+                        <a href="{{ route('app.reports.index') }}"
+                           class="flex items-center px-3 py-2 rounded-lg {{ request()->routeIs('app.reports.*') ? 'bg-slate-800 text-white font-medium' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                            Laporan & Ekspor
+                        </a>
+                    @endif
+                @endif
+
                 @if(auth()->user()->hasPermission('users.manage') || auth()->user()->hasPermission('roles.manage') || auth()->user()->hasPermission('audit_logs.view'))
                     <div class="pt-4 pb-1 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                         Administrasi

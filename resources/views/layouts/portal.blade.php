@@ -11,12 +11,37 @@
     <div class="min-h-full flex flex-col">
         <header class="bg-white border-b border-slate-200">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm">OA</span>
-                    <div>
-                        <div class="text-sm font-semibold text-slate-900">Portal Kandidat Omna Agency</div>
-                        <div class="text-xs text-slate-500">Cruise Ship & Hospitality</div>
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm">OA</span>
+                        <div>
+                            <div class="text-sm font-semibold text-slate-900">Portal Kandidat</div>
+                            <div class="text-xs text-slate-500">Omna Agency</div>
+                        </div>
                     </div>
+
+                    <nav class="hidden sm:flex items-center gap-1 text-sm">
+                        <a href="{{ route('portal.dashboard') }}"
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.dashboard') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                            Beranda
+                        </a>
+                        <a href="{{ route('portal.profile.edit') }}"
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.profile.*') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                            Profil Saya
+                        </a>
+                        <a href="{{ route('portal.documents.index') }}"
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.documents.*') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                            Dokumen Saya
+                        </a>
+                        <a href="{{ route('portal.applications.index') }}"
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.applications.*') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                            Lowongan & Lamaran
+                        </a>
+                        <a href="{{ route('portal.invoices.index') }}"
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.invoices.*') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                            Tagihan Saya
+                        </a>
+                    </nav>
                 </div>
 
                 <div class="flex items-center gap-4 text-sm">

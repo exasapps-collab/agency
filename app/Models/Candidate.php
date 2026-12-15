@@ -95,6 +95,51 @@ class Candidate extends Model
 
     public function statusHistories(): HasMany
     {
-        return $this->hasMany(CandidateStatusHistory::class);
+        return $this->hasMany(CandidateStatusHistory::class)->latest('created_at');
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(CandidateDocument::class);
+    }
+
+    public function educations(): HasMany
+    {
+        return $this->hasMany(CandidateEducation::class)->orderByDesc('end_year');
+    }
+
+    public function workExperiences(): HasMany
+    {
+        return $this->hasMany(CandidateWorkExperience::class)->orderByDesc('start_date');
+    }
+
+    public function languages(): HasMany
+    {
+        return $this->hasMany(CandidateLanguage::class);
+    }
+
+    public function skills(): HasMany
+    {
+        return $this->hasMany(CandidateSkill::class);
+    }
+
+    public function emergencyContacts(): HasMany
+    {
+        return $this->hasMany(CandidateEmergencyContact::class);
+    }
+
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(CandidateAddress::class);
+    }
+
+    public function notes(): HasMany
+    {
+        return $this->hasMany(CandidateNote::class)->latest('created_at');
+    }
+
+    public function applications(): HasMany
+    {
+        return $this->hasMany(CandidateApplication::class)->latest('applied_at');
     }
 }

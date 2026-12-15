@@ -185,5 +185,33 @@ class MasterDataSeeder extends Seeder
                 array_merge($fee, ['is_active' => true, 'created_at' => $now, 'updated_at' => $now])
             );
         }
+
+        // 10. Default Configurable Document Requirement Rules (Cruise Ship vs Hospitality)
+        $docTypeIds = DB::table('document_types')->pluck('id', 'code');
+        $defaultRules = [
+            // Cruise Ship base rules
+            ['placement_track_id' => $cruiseTrackId, 'document_type_id' => $docTypeIds['PASSPORT'], 'is_mandatory' => true, 'min_validity_days_before_departure' => 180, 'notes' => 'Paspor wajib berlaku minimal 6 bulan sebelum joining date'],
+            ['placement_track_id' => $cruiseTrackId, 'document_type_id' => $docTypeIds['SEAMAN_BOOK'], 'is_mandatory' => true, 'min_validity_days_before_departure' => 180, 'notes' => 'Buku Pelaut aktif'],
+            ['placement_track_id' => $cruiseTrackId, 'document_type_id' => $docTypeIds['STCW_BST'], 'is_mandatory' => true, 'min_validity_days_before_departure' => 90, 'notes' => 'Sertifikat keselamatan maritim sesuai posisi'],
+            ['placement_track_id' => $cruiseTrackId, 'document_type_id' => $docTypeIds['MEDICAL_MARITIME'], 'is_mandatory' => true, 'min_validity_days_before_departure' => 60, 'notes' => 'Medical clearance maritim terakreditasi'],
+            ['placement_track_id' => $cruiseTrackId, 'document_type_id' => $docTypeIds['CREW_VISA'], 'is_mandatory' => true, 'min_validity_days_before_departure' => 30, 'notes' => 'Visa kru/transit sesuai itinerary kapal'],
+            // Hospitality base rules
+            ['placement_track_id' => $hospTrackId, 'document_type_id' => $docTypeIds['PASSPORT'], 'is_mandatory' => true, 'min_validity_days_before_departure' => 180, 'notes' => 'Paspor wajib berlaku minimal 6 bulan'],
+            ['placement_track_id' => $hospTrackId, 'document_type_id' => $docTypeIds['EDUCATION_CERT'], 'is_mandatory' => true, 'min_validity_days_before_departure' => null, 'notes' => 'Ijazah pendidikan terakhir'],
+            ['placement_track_id' => $hospTrackId, 'document_type_id' => $docTypeIds['MEDICAL_GENERAL'], 'is_mandatory' => true, 'min_validity_days_before_departure' => 60, 'notes' => 'Hasil medical check-up sesuai ketentuan negara tujuan'],
+            ['placement_track_id' => $hospTrackId, 'document_type_id' => $docTypeIds['WORK_VISA'], 'is_mandatory' => true, 'min_validity_days_before_departure' => 30, 'notes' => 'Visa kerja / izin tinggal negara tujuan'],
+        ];
+        foreach ($defaultRules as $rule) {
+            DB::table('document_requirement_rules')->updateOrInsert(
+                [
+                    'placement_track_id' => $rule['placement_track_id'],
+                    'document_type_id' => $rule['document_type_id'],
+                    'job_position_id' => null,
+                    'employer_id' => null,
+                    'country_id' => null,
+                ],
+                array_merge($rule, ['is_active' => true, 'created_at' => $now, 'updated_at' => $now])
+            );
+        }
     }
 }

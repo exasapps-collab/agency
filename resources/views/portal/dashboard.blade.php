@@ -38,9 +38,17 @@
 
             <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
                 <h3 class="text-sm font-semibold text-slate-900">Langkah Berikutnya</h3>
-                <p class="mt-2 text-sm text-slate-600">
-                    Modul kelengkapan profil dan unggah dokumen mandiri akan segera tersedia pada Tahap 5.2.
+                <p class="mt-2 text-sm text-slate-600 mb-3">
+                    Lengkapi biodata, riwayat pendidikan/pengalaman, dan unggah dokumen persyaratan sesuai jalur Anda.
                 </p>
+                <div class="flex flex-wrap gap-2">
+                    <a href="{{ route('portal.profile.edit') }}" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800">
+                        Lengkapi Profil
+                    </a>
+                    <a href="{{ route('portal.documents.index') }}" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-500">
+                        Unggah Dokumen
+                    </a>
+                </div>
             </div>
         </div>
     @else
