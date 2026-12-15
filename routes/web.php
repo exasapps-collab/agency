@@ -290,6 +290,7 @@ Route::prefix('app')
 
                 Route::get('/branches', [BranchController::class, 'index'])->name('branches.index');
                 Route::post('/branches', [BranchController::class, 'store'])->name('branches.store');
+                Route::put('/branches/{branch}', [BranchController::class, 'update'])->name('branches.update');
             });
 
             Route::get('/roles', [RoleController::class, 'index'])

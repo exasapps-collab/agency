@@ -10,10 +10,10 @@
 <body class="h-full font-sans antialiased text-slate-800">
     <div class="min-h-full flex flex-col justify-center py-12 sm:px-6 lg:px-8">
         <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-slate-900 text-white font-bold text-lg shadow-sm">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-maroon-900 text-gold-300 font-bold text-lg shadow-sm ring-1 ring-gold-400/40">
                 OA
             </div>
-            <h1 class="mt-4 text-2xl font-bold tracking-tight text-slate-900">Omna Agency</h1>
+            <h1 class="mt-4 text-2xl font-bold tracking-tight text-maroon-950">Omna Agency</h1>
             <p class="mt-1 text-sm text-slate-500">Rekrutmen & Penempatan Cruise Ship dan Hospitality</p>
         </div>
 

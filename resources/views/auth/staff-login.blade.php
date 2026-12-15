@@ -27,18 +27,18 @@
             </label>
         </div>
 
-        <button type="submit" class="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 transition">
+        <button type="submit" class="w-full rounded-lg bg-maroon-900 px-4 py-2.5 text-sm font-semibold text-gold-200 hover:bg-maroon-800 transition">
             Masuk sebagai Staf
         </button>
     </form>
 
     <div class="mt-6 pt-5 border-t border-slate-200 text-center text-xs text-slate-500">
         Calon pekerja / kandidat?
-        <a href="{{ route('portal.login') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">
+        <a href="{{ route('portal.login') }}" class="font-semibold text-maroon-800 hover:text-gold-700">
             Masuk Portal Kandidat
         </a>
         atau
-        <a href="{{ route('portal.register') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">
+        <a href="{{ route('portal.register') }}" class="font-semibold text-maroon-800 hover:text-gold-700">
             Daftar Baru
         </a>
     </div>

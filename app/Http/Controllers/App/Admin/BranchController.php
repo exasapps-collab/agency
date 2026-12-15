@@ -55,4 +55,28 @@ class BranchController extends Controller
         return redirect()->route('app.admin.branches.index')
             ->with('status', 'Cabang baru berhasil ditambahkan.');
     }
+
+    public function update(Request $request, Branch $branch): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'city' => ['nullable', 'string', 'max:100'],
+            'phone' => ['nullable', 'string', 'max:32'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'address' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $old = $branch->only(['name', 'city', 'phone', 'email', 'address']);
+        $branch->update($validated);
+
+        $this->auditLogService->record(
+            event: 'admin.branch_updated',
+            auditable: $branch,
+            oldValues: $old,
+            newValues: $branch->only(['name', 'city', 'phone', 'email', 'address']),
+        );
+
+        return redirect()->route('app.admin.branches.index')
+            ->with('status', "Data cabang {$branch->name} berhasil diperbarui.");
+    }
 }

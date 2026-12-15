@@ -10,12 +10,12 @@
 <body class="h-full font-sans antialiased text-slate-800" x-data="{ sidebarOpen: false }">
     <div class="min-h-full flex">
         {{-- Sidebar Desktop --}}
-        <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-slate-900 text-slate-200">
-            <div class="flex items-center h-16 px-6 border-b border-slate-800">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-500 text-white font-bold text-sm mr-3">OA</span>
+        <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-maroon-950 text-maroon-100">
+            <div class="flex items-center h-16 px-6 border-b border-gold-400/15">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-gold-300 to-gold-500 text-maroon-950 font-bold text-sm mr-3">OA</span>
                 <div>
                     <div class="text-sm font-semibold text-white">Omna Agency</div>
-                    <div class="text-xs text-slate-400">Back-Office Operasional</div>
+                    <div class="text-xs text-gold-300/90">Back-Office Operasional</div>
                 </div>
             </div>
 
@@ -181,14 +181,14 @@
                 @endif
             </nav>
 
-            <div class="p-4 border-t border-slate-800 text-xs">
+            <div class="p-4 border-t border-gold-400/15 text-xs">
                 <div class="font-medium text-white truncate">{{ auth()->user()->name }}</div>
-                <div class="text-slate-400 truncate">
+                <div class="text-gold-300/80 truncate">
                     {{ auth()->user()->branch?->name ?? 'Lintas Cabang' }}
                 </div>
                 <form method="POST" action="{{ route('logout') }}" class="mt-3">
                     @csrf
-                    <button type="submit" class="w-full text-left px-3 py-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                    <button type="submit" class="w-full text-left px-3 py-1.5 rounded-md bg-maroon-900 hover:bg-maroon-800 text-gold-200 transition">
                         Keluar
                     </button>
                 </form>

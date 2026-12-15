@@ -6,4 +6,29 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Primary: Royal Maroon */
+    --color-maroon-50: #fdf2f4;
+    --color-maroon-100: #fbe6ea;
+    --color-maroon-200: #f6ced7;
+    --color-maroon-300: #eea6b7;
+    --color-maroon-400: #e27490;
+    --color-maroon-500: #cd466a;
+    --color-maroon-600: #b02a50;
+    --color-maroon-700: #8f1635;
+    --color-maroon-800: #74102b;
+    --color-maroon-900: #5c0a1e;
+    --color-maroon-950: #380411;
+
+    /* Secondary: Luxury Champagne Gold */
+    --color-gold-50: #fcf9ee;
+    --color-gold-100: #f7f0d3;
+    --color-gold-200: #eedda3;
+    --color-gold-300: #e5c66e;
+    --color-gold-400: #d9ae43;
+    --color-gold-500: #c8962a;
+    --color-gold-600: #ab7620;
+    --color-gold-700: #89581c;
+    --color-gold-800: #72471d;
+    --color-gold-900: #613c1d;
 }

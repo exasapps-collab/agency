@@ -9,46 +9,46 @@
 </head>
 <body class="h-full font-sans antialiased text-slate-800">
     <div class="min-h-full flex flex-col">
-        <header class="bg-white border-b border-slate-200">
+        <header class="bg-maroon-950 border-b border-gold-400/20 text-white">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <div class="flex items-center gap-6">
                     <div class="flex items-center gap-3">
-                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm">OA</span>
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-gold-300 to-gold-500 text-maroon-950 font-bold text-sm">OA</span>
                         <div>
-                            <div class="text-sm font-semibold text-slate-900">Portal Kandidat</div>
-                            <div class="text-xs text-slate-500">Omna Agency</div>
+                            <div class="text-sm font-semibold text-white">Portal Kandidat</div>
+                            <div class="text-xs text-gold-300">Omna Agency</div>
                         </div>
                     </div>
 
                     <nav class="hidden sm:flex items-center gap-1 text-sm">
                         <a href="{{ route('portal.dashboard') }}"
-                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.dashboard') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.dashboard') ? 'bg-maroon-800 text-gold-300 font-medium' : 'text-maroon-100 hover:bg-maroon-900' }}">
                             Beranda
                         </a>
                         <a href="{{ route('portal.profile.edit') }}"
-                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.profile.*') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.profile.*') ? 'bg-maroon-800 text-gold-300 font-medium' : 'text-maroon-100 hover:bg-maroon-900' }}">
                             Profil Saya
                         </a>
                         <a href="{{ route('portal.documents.index') }}"
-                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.documents.*') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.documents.*') ? 'bg-maroon-800 text-gold-300 font-medium' : 'text-maroon-100 hover:bg-maroon-900' }}">
                             Dokumen Saya
                         </a>
                         <a href="{{ route('portal.applications.index') }}"
-                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.applications.*') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
-                            Lowongan & Lamaran
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.applications.*') ? 'bg-maroon-800 text-gold-300 font-medium' : 'text-maroon-100 hover:bg-maroon-900' }}">
+                            Lowongan &amp; Lamaran
                         </a>
                         <a href="{{ route('portal.invoices.index') }}"
-                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.invoices.*') ? 'bg-indigo-50 text-indigo-700 font-medium' : 'text-slate-600 hover:bg-slate-100' }}">
+                           class="px-3 py-1.5 rounded-lg {{ request()->routeIs('portal.invoices.*') ? 'bg-maroon-800 text-gold-300 font-medium' : 'text-maroon-100 hover:bg-maroon-900' }}">
                             Tagihan Saya
                         </a>
                     </nav>
                 </div>
 
                 <div class="flex items-center gap-4 text-sm">
-                    <span class="hidden sm:inline text-slate-600">{{ auth()->user()->name }}</span>
+                    <span class="hidden sm:inline text-maroon-100">{{ auth()->user()->name }}</span>
                     <form method="POST" action="{{ route('portal.logout') }}">
                         @csrf
-                        <button type="submit" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-medium">
+                        <button type="submit" class="px-3 py-1.5 rounded-lg border border-gold-300/30 text-gold-200 hover:bg-maroon-900 text-xs font-medium">
                             Keluar
                         </button>
                     </form>

@@ -13,10 +13,46 @@ class MasterDataSeeder extends Seeder
 
         // 1. Branches
         $branches = [
-            ['code' => 'HQ', 'name' => 'Kantor Pusat', 'city' => 'Denpasar', 'is_headquarters' => true, 'is_active' => true],
-            ['code' => 'DPS', 'name' => 'Cabang Denpasar', 'city' => 'Denpasar', 'is_headquarters' => false, 'is_active' => true],
-            ['code' => 'JKT', 'name' => 'Cabang Jakarta', 'city' => 'Jakarta', 'is_headquarters' => false, 'is_active' => true],
-            ['code' => 'SBY', 'name' => 'Cabang Surabaya', 'city' => 'Surabaya', 'is_headquarters' => false, 'is_active' => true],
+            [
+                'code' => 'HQ',
+                'name' => 'Kantor Pusat',
+                'city' => 'Denpasar',
+                'address' => 'Jl. Bypass Ngurah Rai No. 100, Sanur, Denpasar, Bali',
+                'phone' => '+62 361 0000 100',
+                'email' => 'hq@omna-agency.example',
+                'is_headquarters' => true,
+                'is_active' => true,
+            ],
+            [
+                'code' => 'DPS',
+                'name' => 'Cabang Denpasar',
+                'city' => 'Denpasar',
+                'address' => 'Jl. Teuku Umar Barat No. 45, Denpasar, Bali',
+                'phone' => '+62 361 0000 101',
+                'email' => 'denpasar@omna-agency.example',
+                'is_headquarters' => false,
+                'is_active' => true,
+            ],
+            [
+                'code' => 'JKT',
+                'name' => 'Cabang Jakarta',
+                'city' => 'Jakarta',
+                'address' => 'Jl. Jend. Sudirman Kav. 28, Jakarta Selatan, DKI Jakarta',
+                'phone' => '+62 21 0000 202',
+                'email' => 'jakarta@omna-agency.example',
+                'is_headquarters' => false,
+                'is_active' => true,
+            ],
+            [
+                'code' => 'SBY',
+                'name' => 'Cabang Surabaya',
+                'city' => 'Surabaya',
+                'address' => 'Jl. Raya Darmo No. 72, Surabaya, Jawa Timur',
+                'phone' => '+62 31 0000 303',
+                'email' => 'surabaya@omna-agency.example',
+                'is_headquarters' => false,
+                'is_active' => true,
+            ],
         ];
         foreach ($branches as $branch) {
             DB::table('branches')->updateOrInsert(

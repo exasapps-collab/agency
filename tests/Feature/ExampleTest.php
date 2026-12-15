@@ -19,6 +19,9 @@ class ExampleTest extends TestCase
         $response->assertOk()
             ->assertSee('OMNA AGENCY')
             ->assertSee('Cruise Ship')
-            ->assertSee('Hospitality');
+            ->assertSee('Hospitality')
+            ->assertSee('Jl. Bypass Ngurah Rai No. 100')
+            ->assertSee('hq@omna-agency.example')
+            ->assertSee('+62 361 0000 100');
     }
 }

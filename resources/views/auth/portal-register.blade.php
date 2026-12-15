@@ -90,13 +90,13 @@
             </label>
         </div>
 
-        <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 transition">
+        <button type="submit" class="w-full rounded-lg bg-maroon-900 px-4 py-2.5 text-sm font-semibold text-gold-200 hover:bg-maroon-800 transition">
             Daftar & Terbitkan Nomor Registrasi
         </button>
     </form>
 
     <div class="mt-6 pt-4 border-t border-slate-200 text-center text-xs text-slate-500">
         Sudah memiliki akun?
-        <a href="{{ route('portal.login') }}" class="font-semibold text-indigo-600 hover:text-indigo-500">Masuk Portal Kandidat</a>
+        <a href="{{ route('portal.login') }}" class="font-semibold text-maroon-800 hover:text-gold-700">Masuk Portal Kandidat</a>
     </div>
 @endsection
